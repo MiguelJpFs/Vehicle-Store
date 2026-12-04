@@ -1,0 +1,40 @@
+/* Import Inter as a variable font to support weight 850 alongside Syne */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Syne:wght@700;800&display=swap');
+
+/* Design tokens */
+:root {
+  --bg-dark: #0e0e0e;
+  --text-light: #f3f1ed;
+  --text-muted: #b8b4ad;
+  --accent-orange: #e59858;
+  --accent-orange-hover: #eeaa70;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base body styling */
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heavy display headline at weight 850 */
+.hero-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 850;
+  font-variation-settings: "wght" 850;
+  font-size: clamp(3.4rem, 7.5vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin: 0 0 1.75rem 0;
+}
