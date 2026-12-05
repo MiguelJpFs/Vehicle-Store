@@ -546,19 +546,514 @@
   color: var(--text-muted);
 }
 
+/* Section: Driver testimonials */
+.testimonials-section {
+  background-color: var(--bg-dark);
+  padding: 6.5rem 0 5.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.testimonial-photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.testimonial-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.testimonial-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-orange);
+  font-size: 0.85rem;
+  margin-bottom: 1.45rem;
+}
+
+.testimonial-quote {
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-light);
+  max-width: 720px;
+  margin-bottom: 2.2rem;
+}
+
+.testimonial-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.testimonial-author {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.testimonial-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.testimonial-counter {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.testimonial-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.testimonial-nav-btn:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+/* Section 05: Field journal */
+.journal-section {
+  background-color: var(--bg-dark);
+  padding: 5.5rem 0 7rem;
+}
+
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2.8rem;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.65rem;
+}
+
+.journal-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.journal-media {
+  width: 100%;
+  aspect-ratio: 421 / 280;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.journal-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.journal-card:hover .journal-media-img {
+  transform: scale(1.04);
+}
+
+.journal-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.journal-read-time {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+.journal-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.journal-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+
+.journal-card:hover .journal-title {
+  color: var(--accent-orange);
+}
+
+.journal-arrow {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.journal-card:hover .journal-arrow {
+  color: var(--accent-orange);
+  transform: translate(2px, -2px);
+}
+
+/* Section 06: Before you drive (FAQ accordion) */
+.faq-section {
+  background-color: #131311;
+  padding: 6.5rem 0 7rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+.faq-intro {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 290px;
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-trigger {
+  width: 100%;
+  padding: 1.45rem 0;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-trigger:hover {
+  color: var(--accent-orange);
+}
+
+.faq-toggle-icon {
+  color: var(--accent-orange);
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding-bottom: 1.5rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+/* Final conversion CTA banner */
+.cta-banner-section {
+  background-color: var(--accent-orange);
+  color: #141210;
+  padding: 5.5rem 0;
+}
+
+.cta-banner-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.cta-eyebrow {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(20, 18, 16, 0.72);
+  margin-bottom: 0.9rem;
+}
+
+.cta-headline {
+  font-family: 'Inter', sans-serif;
+  font-weight: 850;
+  font-variation-settings: "wght" 850;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #141210;
+}
+
+.cta-action-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.95rem;
+  max-width: 320px;
+}
+
+.cta-subcopy {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(20, 18, 16, 0.85);
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: #141210;
+  color: var(--text-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.9rem 1.45rem;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-dark:hover {
+  background-color: #24211d;
+  transform: translateY(-1px);
+}
+
+.cta-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #141210;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cta-secondary-link:hover {
+  opacity: 0.75;
+}
+
+/* Site footer */
+.site-footer {
+  background-color: #0b0b0a;
+  padding: 5rem 0 2.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 3rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-tagline {
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 240px;
+}
+
+.footer-coords {
+  margin-top: 1.35rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.footer-col-title {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-link {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-orange);
+}
+
+.footer-email {
+  display: inline-block;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition: color 0.2s ease;
+}
+
+.footer-email:hover {
+  color: var(--accent-orange);
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.social-icon-link {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-icon-link:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.footer-note {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 240px;
+}
+
+.footer-bottom-bar {
+  padding-top: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-legal-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-link:hover {
+  color: var(--text-light);
+}
+
 /* Responsive layout rules */
 @media (max-width: 1024px) {
   .story-top-grid,
-  .workshop-grid {
+  .workshop-grid,
+  .testimonials-grid,
+  .faq-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 
-  .collections-grid {
+  .testimonial-photo-frame {
+    max-width: 340px;
+  }
+
+  .collections-grid,
+  .journal-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-top-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -566,13 +1061,17 @@
 @media (max-width: 720px) {
   .collections-header,
   .cinematic-bottom-inner,
-  .schedule-header {
+  .schedule-header,
+  .journal-header,
+  .cta-banner-grid {
     flex-direction: column;
     align-items: flex-start;
   }
 
   .collections-grid,
-  .metrics-grid {
+  .metrics-grid,
+  .journal-grid,
+  .footer-top-grid {
     grid-template-columns: 1fr;
   }
 

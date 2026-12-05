@@ -264,7 +264,7 @@
             <div class="workshop-photo-frame">
               <img
                 :src="workshopImage"
-                alt="Specialist inspecting classic coupe in Velvet Garage"
+                alt="Specialist inspecting classic coupe in Garage"
                 class="workshop-photo-img"
                 loading="lazy"
                 @error="handleImageError"
@@ -272,7 +272,7 @@
             </div>
             <div class="workshop-caption-bar">
               <span>PASSION IN EVERY DETAIL.</span>
-              <span>VELVET GARAGE</span>
+              <span>GARAGE</span>
             </div>
           </div>
 
@@ -392,6 +392,255 @@
       </div>
     </section>
 
+    <!-- Section: Driver testimonials -->
+    <section class="testimonials-section">
+      <div class="section-container">
+        <div class="testimonials-grid">
+          <div class="testimonial-photo-frame">
+            <img
+              :src="activeTestimonial.image"
+              :alt="activeTestimonial.author"
+              class="testimonial-photo-img"
+              loading="lazy"
+              @error="handleImageError"
+            />
+          </div>
+
+          <div class="testimonial-content">
+            <span class="section-eyebrow">STORIES THAT STAY BEHIND THE WHEEL</span>
+
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <span v-for="star in 5" :key="star">★</span>
+            </div>
+
+            <blockquote class="testimonial-quote">
+              “{{ activeTestimonial.quote }}”
+            </blockquote>
+
+            <div class="testimonial-footer">
+              <div>
+                <div class="testimonial-author">{{ activeTestimonial.author }}</div>
+                <div class="testimonial-meta">{{ activeTestimonial.meta }}</div>
+              </div>
+
+              <div class="testimonial-controls">
+                <button
+                  class="testimonial-nav-btn"
+                  @click="prevTestimonial"
+                  aria-label="Previous testimonial"
+                >
+                  ←
+                </button>
+                <span class="testimonial-counter">
+                  0{{ currentTestimonialIndex + 1 }} / 0{{ testimonials.length }}
+                </span>
+                <button
+                  class="testimonial-nav-btn"
+                  @click="nextTestimonial"
+                  aria-label="Next testimonial"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Field journal -->
+    <section id="journal" class="journal-section">
+      <div class="section-container">
+        <div class="journal-header">
+          <div>
+            <span class="section-eyebrow">05 / FIELD JOURNAL</span>
+            <h2 class="section-title">The wheel can also be read.</h2>
+          </div>
+
+          <a href="#journal" class="link-arrow">
+            <span>All notes</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="journal-grid">
+          <a
+            v-for="article in journalArticles"
+            :key="article.title"
+            href="#journal"
+            class="journal-card"
+            @click.prevent
+          >
+            <div class="journal-media">
+              <img
+                :src="article.image"
+                :alt="article.title"
+                class="journal-media-img"
+                loading="lazy"
+                @error="handleImageError"
+              />
+            </div>
+
+            <div class="journal-meta-row">
+              <span>{{ article.category }}</span>
+              <span class="journal-read-time">{{ article.readTime }}</span>
+            </div>
+
+            <div class="journal-title-row">
+              <h3 class="journal-title">{{ article.title }}</h3>
+              <span class="journal-arrow">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Before you drive (FAQ) -->
+    <section id="faq" class="faq-section">
+      <div class="section-container">
+        <div class="faq-grid">
+          <div>
+            <span class="section-eyebrow">06 / BEFORE YOU DRIVE</span>
+            <h2 class="section-title">
+              Good questions.<br />
+              Better cars.
+            </h2>
+            <p class="faq-intro">
+              Every purchase starts with a conversation. Here are some answers to help you take the first step.
+            </p>
+            <a href="#visits" class="link-arrow">
+              <span>Talk to a specialist</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="faq-list">
+            <div
+              v-for="(item, index) in faqs"
+              :key="item.question"
+              class="faq-item"
+            >
+              <button
+                class="faq-trigger"
+                @click="toggleFaq(index)"
+                :aria-expanded="openFaqIndex === index"
+              >
+                <span>{{ item.question }}</span>
+                <span class="faq-toggle-icon">{{ openFaqIndex === index ? '−' : '+' }}</span>
+              </button>
+
+              <p v-if="openFaqIndex === index" class="faq-answer">
+                {{ item.answer }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final orange CTA banner -->
+<!-- Final orange CTA banner -->
+    <section class="cta-banner-section">
+      <div class="section-container cta-banner-grid">
+        <div>
+          <span class="cta-eyebrow">YOU DON'T NEED ANOTHER TEST.</span>
+          <h2 class="cta-headline">
+            Your next car starts here.
+          </h2>
+        </div>
+
+        <div class="cta-action-box">
+          <p class="cta-subcopy">
+            Tell us how you like to drive. <br />
+            We'll find the car.
+          </p>
+          <a href="#collection" class="btn-dark">
+            <span>View collection</span>
+            <span>↗</span>
+          </a>
+          <a href="#visits" class="cta-secondary-link">
+            <span>Or talk to a specialist</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Site footer -->
+    <footer class="site-footer">
+      <div class="section-container">
+        <div class="footer-top-grid">
+          <div>
+            <a href="#" class="brand-logo">
+              <span class="brand-top">YOUR</span>
+              <span class="brand-bottom">BUSINESS</span>
+            </a>
+            <p class="footer-tagline">
+              Cars selected for those who live behind the wheel.
+            </p>
+            <p class="footer-coords">
+              VENEZUELA · MARCA · 10°24′20″ N, 67°17′22″ O
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">EXPLORE</h3>
+            <ul class="footer-links-list">
+              <li v-for="link in footerExploreLinks" :key="link.label">
+                <a :href="link.href" class="footer-link">{{ link.label }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">GARAGE</h3>
+            <ul class="footer-links-list">
+              <li v-for="link in footerCompanyLinks" :key="link.label">
+                <a :href="link.href" class="footer-link">{{ link.label }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">FOLLOW THE WHEEL</h3>
+            <a href="mailto:hola@yourbusiness.com" class="footer-email">
+              hola@yourbusiness.com
+            </a>
+
+            <div class="footer-socials">
+              <a href="#" class="social-icon-link" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a href="#" class="social-icon-link" aria-label="Journal feed">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M8 9h8M8 13h8M8 17h5" stroke-linecap="round" />
+                </svg>
+              </a>
+            </div>
+
+            <p class="footer-note">
+              We drive with respect. We support those who bring the wheel to life.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <span>© 2026 MiguelJFP. All rights reserved.</span>
+
+          <div class="footer-legal-links">
+            <a href="#" class="footer-legal-link">Privacy</a>
+            <a href="#" class="footer-legal-link">Terms and conditions</a>
+            <a href="#" class="footer-legal-link">Made by Miguelangel Flores (MiguelJFP) ↗</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
     <!-- Optional film modal -->
     <div
       v-if="isVideoModalOpen"
@@ -409,7 +658,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import './assets/css/hero.css'
 import './assets/css/sections.css'
 
@@ -421,6 +670,8 @@ const currentLang = ref('EN')
 const isVideoModalOpen = ref(false)
 const mobileMenuOpen = ref(false)
 const selectedSlot = ref(null)
+const currentTestimonialIndex = ref(0)
+const openFaqIndex = ref(0)
 
 // Informative section image paths
 const roadBannerImage = assetPath('/img/informative/informative - 1.png')
@@ -530,6 +781,92 @@ const visitFormats = [
   }
 ]
 
+// Driver testimonials list
+const testimonials = [
+  {
+    quote: 'I came for the design and mechanics. I left with a different way of seeing the road. And with a car that became part of the story.',
+    author: 'Carlos M. · Spain',
+    meta: 'Grand tourer · February 2026',
+    image: assetPath('/img/comments/comment - 1.png')
+  },
+  {
+    quote: 'Every detail was inspected before delivery. Driving out of the garage felt like taking the wheel of a car built specifically for my weekends.',
+    author: 'Elena R. · Portugal',
+    meta: 'The classic · January 2026',
+    image: assetPath('/img/catalog/catalog - 1.png')
+  },
+  {
+    quote: 'Zero pressure, honest mechanical insight, and a mountain test route that immediately proved why this car belonged in my garage.',
+    author: 'Mateo V. · Italy',
+    meta: 'Performance · December 2025',
+    image: assetPath('/img/catalog/catalog - 3.png')
+  }
+]
+
+// Active testimonial computed property
+const activeTestimonial = computed(() => testimonials[currentTestimonialIndex.value])
+
+// Section 05 field journal articles
+const journalArticles = [
+  {
+    category: 'CARS, FROM THE INSIDE',
+    readTime: '6 min read',
+    title: 'The classic: more than just an image.',
+    image: assetPath('/img/catalog/catalog - 1.png')
+  },
+  {
+    category: 'MODERN DRIVING',
+    readTime: '4 min read',
+    title: 'Why choose a car with character?',
+    image: assetPath('/img/informative/informative - 3.png')
+  },
+  {
+    category: 'PEOPLE BEHIND THE WHEEL',
+    readTime: '5 min read',
+    title: 'The stories behind every car.',
+    image: assetPath('/img/informative/informative - 2.png')
+  }
+]
+
+// Section 06 frequently asked questions
+const faqs = [
+  {
+    question: 'Do I need experience with classic cars?',
+    answer: 'You need to drive with confidence and have a valid license. For classic or character cars, we recommend previous experience; for more accessible collections, we can guide you from the first step. We’ll talk to you to find the right car.'
+  },
+  {
+    question: 'What does the car price include?',
+    answer: 'Every vehicle includes a full mechanical inspection, verified service documentation, basic registration handling, and a personalized handover session at our workshop.'
+  },
+  {
+    question: 'What is the best time to buy?',
+    answer: 'Whenever you find the unit that fits how you want to drive. Our inventory is curated year-round, and private search mandates can be opened at any season.'
+  },
+  {
+    question: 'What documentation do I need?',
+    answer: 'A valid driver’s license, national ID or passport, and proof of address. Our team prepares the transfer and registration paperwork so you only need to sign at delivery.'
+  },
+  {
+    question: 'Can I finance or reserve?',
+    answer: 'Yes. You can place a refundable hold on any available car prior to your test drive, and we work with specialized automotive finance partners for tailored plans.'
+  }
+]
+
+// Footer navigation groups
+const footerExploreLinks = [
+  { label: 'Collection', href: '#collection' },
+  { label: 'Deliveries 2026 / 2027', href: '#visits' },
+  { label: 'Private selections', href: '#collection' },
+  { label: 'Field journal', href: '#journal' }
+]
+
+const footerCompanyLinks = [
+  { label: 'Our story', href: '#about' },
+  { label: 'The cars', href: '#collection' },
+  { label: 'FAQs', href: '#faq' },
+  { label: 'Buying with purpose', href: '#workshop' }
+]
+
 // Toggle language code between EN and ES
 const toggleLang = () => {
   currentLang.value = currentLang.value === 'EN' ? 'ES' : 'EN'
@@ -538,6 +875,22 @@ const toggleLang = () => {
 // Store the selected visit slot
 const selectVisit = (slot) => {
   selectedSlot.value = slot
+}
+
+// Navigate testimonials carousel
+const prevTestimonial = () => {
+  currentTestimonialIndex.value =
+    (currentTestimonialIndex.value - 1 + testimonials.length) % testimonials.length
+}
+
+const nextTestimonial = () => {
+  currentTestimonialIndex.value =
+    (currentTestimonialIndex.value + 1) % testimonials.length
+}
+
+// Toggle FAQ accordion item
+const toggleFaq = (index) => {
+  openFaqIndex.value = openFaqIndex.value === index ? -1 : index
 }
 
 // Hide broken image element if file extension differs (e.g. .jpg vs .png)
