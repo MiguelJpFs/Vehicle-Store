@@ -10,6 +10,13 @@ export default defineConfig({
     vue(),
     vueDevTools(),
   ],
+  
+  server: {
+    port: 5175,
+    strictPort: true
+  },
+  
+
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

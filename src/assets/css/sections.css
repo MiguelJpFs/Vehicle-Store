@@ -1,0 +1,592 @@
+/* Section 01: Brand story and key metrics */
+.story-section {
+  background-color: var(--bg-dark);
+  padding: 6.5rem 0 5rem;
+}
+
+.story-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.85fr;
+  gap: 4rem;
+  align-items: start;
+  padding-bottom: 4.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.story-lead-note {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 280px;
+}
+
+.story-headline {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-light);
+  margin-bottom: 1.35rem;
+}
+
+.story-body {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 660px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-top: 3.2rem;
+}
+
+.metric-value {
+  font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-light);
+  margin-bottom: 0.45rem;
+}
+
+.metric-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Section 02: Curated vehicle collections */
+.collections-section {
+  background-color: var(--bg-dark);
+  padding: 5rem 0 6.5rem;
+}
+
+.collections-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.collections-header-copy {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 290px;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.collection-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.collection-card:hover {
+  border-color: rgba(229, 152, 88, 0.5);
+  transform: translateY(-4px);
+}
+
+.card-media {
+  position: relative;
+  height: 310px;
+  background-color: #1c1c1a;
+  overflow: hidden;
+}
+
+.card-media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.collection-card:hover .card-media-img {
+  transform: scale(1.04);
+}
+
+.card-media-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 14, 0.2) 0%,
+    rgba(14, 14, 14, 0.1) 50%,
+    rgba(21, 21, 20, 0.92) 100%
+  );
+}
+
+.card-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin: 1rem 0 0 1rem;
+  background: rgba(14, 14, 14, 0.82);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-light);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 0.38rem 0.65rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.card-code {
+  position: absolute;
+  z-index: 2;
+  bottom: 0.9rem;
+  left: 1.25rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.card-body {
+  padding: 1.4rem 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.card-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-light);
+}
+
+.card-arrow {
+  color: var(--accent-orange);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.collection-card:hover .card-arrow {
+  transform: translate(2px, -2px);
+}
+
+.card-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.95rem;
+}
+
+.card-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.65rem;
+}
+
+.tag-pill {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-light);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.32rem 0.65rem;
+  border-radius: 2px;
+}
+
+.tag-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.price-from {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.price-amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.price-note {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.collections-footnote {
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Cinematic road banner */
+.cinematic-banner {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #161614;
+  overflow: hidden;
+}
+
+.cinematic-bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cinematic-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 14, 0.35) 0%,
+    rgba(14, 14, 14, 0.2) 45%,
+    rgba(14, 14, 14, 0.94) 100%
+  );
+}
+
+.cinematic-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(14, 14, 14, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.cinematic-play-btn:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.cinematic-bottom {
+  position: relative;
+  z-index: 3;
+  padding: 2.5rem 0;
+}
+
+.cinematic-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.cinematic-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-light);
+}
+
+.cinematic-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Section 03: Workshop experience and core pillars */
+.workshop-section {
+  background-color: var(--bg-dark);
+  padding: 7rem 0;
+}
+
+.workshop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.workshop-media-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.workshop-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.workshop-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.workshop-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.85rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.workshop-intro {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 440px;
+  margin-top: 1.25rem;
+  margin-bottom: 2.6rem;
+}
+
+.pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pillar-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--accent-orange);
+  margin-top: 0.1rem;
+}
+
+.pillar-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.35rem;
+}
+
+.pillar-desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 430px;
+}
+
+/* Section 04: Visits and test drives schedule */
+.schedule-section {
+  background-color: #131311;
+  padding: 6.5rem 0 7rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3.2rem;
+}
+
+.schedule-side-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.schedule-table-head,
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.45fr 0.85fr 1.1fr 48px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.schedule-table-head {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.schedule-row {
+  padding: 1.85rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.schedule-row:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+  padding-left: 0.5rem;
+}
+
+.col-format {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.col-collection {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.col-duration {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.col-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-orange);
+}
+
+.availability-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+}
+
+.col-action {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.schedule-row:hover .col-action {
+  color: var(--accent-orange);
+  transform: translate(2px, -2px);
+}
+
+.schedule-footer {
+  margin-top: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.schedule-footnote {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Responsive layout rules */
+@media (max-width: 1024px) {
+  .story-top-grid,
+  .workshop-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .collections-header,
+  .cinematic-bottom-inner,
+  .schedule-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .collections-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-table-head {
+    display: none;
+  }
+
+  .schedule-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 1.4rem 0;
+  }
+
+  .col-action {
+    justify-content: flex-start;
+  }
+}
