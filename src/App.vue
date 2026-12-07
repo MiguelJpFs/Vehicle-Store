@@ -1,5 +1,7 @@
 <template>
-  <div class="page-wrapper">
+  <CollectionView v-if="currentPage === 'collection'" @back-home="currentPage = 'home'" />
+
+  <div v-else class="page-wrapper">
     <!-- Hero and navigation section -->
     <div class="hero-wrapper">
       <div class="hero-bg">
@@ -8,7 +10,7 @@
 
       <header class="navbar">
         <div class="navbar-container">
-          <a href="#" class="brand-logo">
+          <a href="#" class="brand-logo" @click.prevent="currentPage = 'home'">
             <span class="brand-top">YOUR</span>
             <span class="brand-bottom">BUSINESS</span>
           </a>
@@ -19,7 +21,7 @@
               :key="link.label"
               :href="link.href"
               class="nav-item"
-              @click="mobileMenuOpen = false"
+              @click="handleNavClick($event, link)"
             >
               {{ link.label }}
             </a>
@@ -29,7 +31,11 @@
             <button class="lang-btn" @click="toggleLang" aria-label="Change language">
               {{ currentLang }}
             </button>
-            <a href="#collection" class="btn-primary btn-nav">
+            <a
+              href="#collection"
+              class="btn-primary btn-nav"
+              @click.prevent="goToCollection"
+            >
               View collection
             </a>
             <button
@@ -64,7 +70,11 @@
             </p>
 
             <div class="hero-cta-group">
-              <a href="#collection" class="btn-primary btn-hero">
+              <a
+                href="#collection"
+                class="btn-primary btn-hero"
+                @click.prevent="goToCollection"
+              >
                 Explore the collection
               </a>
 
@@ -188,7 +198,12 @@
             <div class="card-body">
               <div class="card-title-row">
                 <h3 class="card-title">{{ item.title }}</h3>
-                <a href="#visits" class="card-arrow" :aria-label="'Explore ' + item.title">↗</a>
+                <a
+                  href="#collection"
+                  class="card-arrow"
+                  :aria-label="'Explore ' + item.title"
+                  @click.prevent="goToCollection"
+                >↗</a>
               </div>
 
               <p class="card-subtitle">{{ item.subtitle }}</p>
@@ -209,9 +224,19 @@
           </article>
         </div>
 
-        <p class="collections-footnote">
-          Your style, your budget, your use? We also create personalized selections.
-        </p>
+        <div class="collections-bottom-bar">
+          <p class="collections-footnote">
+            Your style, your budget, your use? We also create personalized selections.
+          </p>
+          <button
+            type="button"
+            class="btn-see-more"
+            @click="goToCollection"
+          >
+            <span>See more</span>
+            <span>↗</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -264,7 +289,7 @@
             <div class="workshop-photo-frame">
               <img
                 :src="workshopImage"
-                alt="Specialist inspecting classic coupe in Garage"
+                alt="Specialist inspecting classic coupe in Your Business Garage"
                 class="workshop-photo-img"
                 loading="lazy"
                 @error="handleImageError"
@@ -272,7 +297,7 @@
             </div>
             <div class="workshop-caption-bar">
               <span>PASSION IN EVERY DETAIL.</span>
-              <span>GARAGE</span>
+              <span>YOUR BUSINESS GARAGE</span>
             </div>
           </div>
 
@@ -370,13 +395,17 @@
             @click.prevent="selectVisit(slot)"
           >
             <span class="col-format">{{ slot.format }}</span>
-            <span class="col-collection">{{ slot.collection }}</span>
-            <span class="col-duration">{{ slot.duration }}</span>
-            <span class="col-availability">
-              <span class="availability-dot"></span>
-              {{ slot.availability }}
-            </span>
-            <span class="col-action">↗</span>
+            <div class="col-main-pair">
+              <span class="col-collection">{{ slot.collection }}</span>
+              <span class="col-duration">{{ slot.duration }}</span>
+            </div>
+            <div class="col-status-pair">
+              <span class="col-availability">
+                <span class="availability-dot"></span>
+                {{ slot.availability }}
+              </span>
+              <span class="col-action">↗</span>
+            </div>
           </a>
         </div>
 
@@ -384,7 +413,11 @@
           <p class="schedule-footnote">
             Find your next car with personalized guidance. Visits and test drives by appointment.
           </p>
-          <a href="#visits" class="link-arrow">
+          <a
+            href="#collection"
+            class="link-arrow"
+            @click.prevent="goToCollection"
+          >
             <span>View all deliveries</span>
             <span>↗</span>
           </a>
@@ -539,7 +572,6 @@
     </section>
 
     <!-- Final orange CTA banner -->
-<!-- Final orange CTA banner -->
     <section class="cta-banner-section">
       <div class="section-container cta-banner-grid">
         <div>
@@ -551,10 +583,14 @@
 
         <div class="cta-action-box">
           <p class="cta-subcopy">
-            Tell us how you like to drive. <br />
+            Tell us how you like to drive.<br />
             We'll find the car.
           </p>
-          <a href="#collection" class="btn-dark">
+          <a
+            href="#collection"
+            class="btn-dark"
+            @click.prevent="goToCollection"
+          >
             <span>View collection</span>
             <span>↗</span>
           </a>
@@ -570,8 +606,8 @@
     <footer class="site-footer">
       <div class="section-container">
         <div class="footer-top-grid">
-          <div>
-            <a href="#" class="brand-logo">
+          <div class="footer-brand-col">
+            <a href="#" class="brand-logo" @click.prevent="currentPage = 'home'">
               <span class="brand-top">YOUR</span>
               <span class="brand-bottom">BUSINESS</span>
             </a>
@@ -579,29 +615,41 @@
               Cars selected for those who live behind the wheel.
             </p>
             <p class="footer-coords">
-              VENEZUELA · MARCA · 10°24′20″ N, 67°17′22″ O
+              PERÚ · MARCA · 48°51'N 2°21'E
             </p>
           </div>
 
-          <div>
+          <div class="footer-explore-col">
             <h3 class="footer-col-title">EXPLORE</h3>
             <ul class="footer-links-list">
               <li v-for="link in footerExploreLinks" :key="link.label">
-                <a :href="link.href" class="footer-link">{{ link.label }}</a>
+                <a
+                  :href="link.href"
+                  class="footer-link"
+                  @click="handleFooterLinkClick($event, link)"
+                >
+                  {{ link.label }}
+                </a>
               </li>
             </ul>
           </div>
 
-          <div>
+          <div class="footer-company-col">
             <h3 class="footer-col-title">GARAGE</h3>
             <ul class="footer-links-list">
               <li v-for="link in footerCompanyLinks" :key="link.label">
-                <a :href="link.href" class="footer-link">{{ link.label }}</a>
+                <a
+                  :href="link.href"
+                  class="footer-link"
+                  @click="handleFooterLinkClick($event, link)"
+                >
+                  {{ link.label }}
+                </a>
               </li>
             </ul>
           </div>
 
-          <div>
+          <div class="footer-contact-col">
             <h3 class="footer-col-title">FOLLOW THE WHEEL</h3>
             <a href="mailto:hola@yourbusiness.com" class="footer-email">
               hola@yourbusiness.com
@@ -630,7 +678,7 @@
         </div>
 
         <div class="footer-bottom-bar">
-          <span>© 2026 MiguelJFP. All rights reserved.</span>
+          <span class="footer-copyright-text">© 2026 MiguelJFP. All rights reserved.</span>
 
           <div class="footer-legal-links">
             <a href="#" class="footer-legal-link">Privacy</a>
@@ -659,13 +707,16 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import './assets/css/hero.css'
-import './assets/css/sections.css'
+import CollectionView from './js/collection.vue'
+import './css/base.css'
+import './css/hero.css'
+import './css/sections.css'
 
 // Helper to encode paths containing spaces inside public/img
 const assetPath = (path) => encodeURI(path)
 
 // Reactive UI state
+const currentPage = ref('home')
 const currentLang = ref('EN')
 const isVideoModalOpen = ref(false)
 const mobileMenuOpen = ref(false)
@@ -674,15 +725,15 @@ const currentTestimonialIndex = ref(0)
 const openFaqIndex = ref(0)
 
 // Informative section image paths
-const roadBannerImage = assetPath('/img/informative/informative - 1.png')
-const workshopImage = assetPath('/img/informative/informative - 2.png')
+const roadBannerImage = assetPath('/img/catalog/catalog - 5.png')
+const workshopImage = assetPath('/img/catalog/catalog - 4.png')
 
 // Primary navigation items
 const navLinks = [
-  { label: 'Collection', href: '#collection' },
-  { label: 'The workshop', href: '#workshop' },
-  { label: 'About us', href: '#about' },
-  { label: 'Journal', href: '#journal' }
+  { label: 'Collection', href: '#collection', isCollection: true },
+  { label: 'The workshop', href: '#workshop', isCollection: false },
+  { label: 'About us', href: '#about', isCollection: false },
+  { label: 'Journal', href: '#journal', isCollection: false }
 ]
 
 // Key value propositions displayed below the primary CTAs
@@ -703,7 +754,7 @@ const metrics = [
 // Section 02 vehicle collections
 const collections = [
   {
-    code: 'VG / 01',
+    code: 'YB / 01',
     badge: 'THE PERFECT START',
     title: 'The classic',
     subtitle: 'Timeless design · smooth mechanics · city and road',
@@ -713,7 +764,7 @@ const collections = [
     image: assetPath('/img/catalog/catalog - 1.png')
   },
   {
-    code: 'VG / 02',
+    code: 'YB / 02',
     badge: "THE WORKSHOP'S CHOICE",
     title: 'Grand tourer',
     subtitle: 'Long trips · secondary roads · comfort and character',
@@ -723,7 +774,7 @@ const collections = [
     image: assetPath('/img/catalog/catalog - 2.png')
   },
   {
-    code: 'VG / 03',
+    code: 'YB / 03',
     badge: 'FOR THOSE WHO WANT MORE',
     title: 'Performance',
     subtitle: 'Track · mountain · intense driving · instant response',
@@ -818,13 +869,13 @@ const journalArticles = [
     category: 'MODERN DRIVING',
     readTime: '4 min read',
     title: 'Why choose a car with character?',
-    image: assetPath('/img/informative/informative - 3.png')
+    image: assetPath('/img/catalog/catalog - 6.png')
   },
   {
     category: 'PEOPLE BEHIND THE WHEEL',
     readTime: '5 min read',
     title: 'The stories behind every car.',
-    image: assetPath('/img/informative/informative - 2.png')
+    image: assetPath('/img/catalog/catalog - 4.png')
   }
 ]
 
@@ -854,18 +905,39 @@ const faqs = [
 
 // Footer navigation groups
 const footerExploreLinks = [
-  { label: 'Collection', href: '#collection' },
-  { label: 'Deliveries 2026 / 2027', href: '#visits' },
-  { label: 'Private selections', href: '#collection' },
-  { label: 'Field journal', href: '#journal' }
+  { label: 'Collection', href: '#collection', isCollection: true },
+  { label: 'Deliveries 2026 / 2027', href: '#collection', isCollection: true },
+  { label: 'Private selections', href: '#collection', isCollection: true },
+  { label: 'Field journal', href: '#journal', isCollection: false }
 ]
 
 const footerCompanyLinks = [
-  { label: 'Our story', href: '#about' },
-  { label: 'The cars', href: '#collection' },
-  { label: 'FAQs', href: '#faq' },
-  { label: 'Buying with purpose', href: '#workshop' }
+  { label: 'Our story', href: '#about', isCollection: false },
+  { label: 'The cars', href: '#collection', isCollection: true },
+  { label: 'FAQs', href: '#faq', isCollection: false },
+  { label: 'Buying with purpose', href: '#workshop', isCollection: false }
 ]
+
+const goToCollection = () => {
+  mobileMenuOpen.value = false
+  currentPage.value = 'collection'
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+const handleNavClick = (event, link) => {
+  mobileMenuOpen.value = false
+  if (link.isCollection) {
+    event.preventDefault()
+    goToCollection()
+  }
+}
+
+const handleFooterLinkClick = (event, link) => {
+  if (link.isCollection) {
+    event.preventDefault()
+    goToCollection()
+  }
+}
 
 // Toggle language code between EN and ES
 const toggleLang = () => {

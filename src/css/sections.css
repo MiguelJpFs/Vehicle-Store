@@ -41,6 +41,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   padding-top: 3.2rem;
+  text-align: center;
 }
 
 .metric-value {
@@ -249,10 +250,44 @@
   color: var(--text-muted);
 }
 
-.collections-footnote {
+.collections-bottom-bar {
   margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.collections-footnote {
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+.collections-bottom-bar .collections-footnote {
+  margin-top: 0;
+}
+
+.btn-see-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-orange);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-see-more:hover {
+  border-color: var(--accent-orange);
+  background-color: rgba(229, 152, 88, 0.1);
+  color: var(--text-light);
 }
 
 /* Cinematic road banner */
@@ -490,6 +525,11 @@
 .col-format {
   font-size: 0.86rem;
   color: var(--text-secondary);
+}
+
+.col-main-pair,
+.col-status-pair {
+  display: contents;
 }
 
 .col-collection {
@@ -1059,6 +1099,16 @@
 }
 
 @media (max-width: 720px) {
+  .story-section {
+    padding-bottom: 1.75rem;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1.25rem;
+    padding-top: 2rem;
+  }
+
   .collections-header,
   .cinematic-bottom-inner,
   .schedule-header,
@@ -1069,10 +1119,25 @@
   }
 
   .collections-grid,
-  .metrics-grid,
-  .journal-grid,
-  .footer-top-grid {
+  .journal-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cinematic-banner {
+    min-height: 360px;
+  }
+
+  .workshop-section {
+    padding: 2.5rem 0 2.5rem;
+  }
+
+  .schedule-section {
+    padding: 3.5rem 0 2.25rem;
+  }
+
+  .schedule-section .section-title {
+    font-size: clamp(1.55rem, 6.8vw, 2.25rem);
+    white-space: nowrap;
   }
 
   .schedule-table-head {
@@ -1080,12 +1145,129 @@
   }
 
   .schedule-row {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 0.55rem;
     padding: 1.4rem 0;
   }
 
+  .col-main-pair,
+  .col-status-pair {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
   .col-action {
-    justify-content: flex-start;
+    justify-content: flex-end;
+  }
+
+  .schedule-footer {
+    margin-top: 1.25rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
+  }
+
+  .schedule-footer .link-arrow {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .testimonials-section {
+    padding: 3.5rem 0 2.25rem;
+  }
+
+  .journal-section {
+    padding-top: 2.25rem;
+  }
+
+  .testimonial-photo-frame {
+    max-width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .testimonial-photo-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .testimonial-stars {
+    justify-content: center;
+  }
+
+  .testimonial-content {
+    text-align: center;
+  }
+
+  .testimonial-quote {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .testimonial-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .cta-banner-grid {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cta-action-box {
+    align-items: center;
+    text-align: center;
+    align-self: center;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem 1.25rem;
+    text-align: center;
+  }
+
+  .footer-brand-col,
+  .footer-contact-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-top-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-tagline,
+  .footer-note {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
+  }
+
+  .footer-legal-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .footer-copyright-text {
+    order: 3;
   }
 }

@@ -1,6 +1,6 @@
 ## Author & Credits
 
-- **Design & Frontend Development:** Miguelangel Flores ([@MiguelJFP](https://github.com/MiguelJFP))
+- **Design & Frontend Development:** Miguelangel Flores ([@MiguelJFP](https://github.com/MiguelJpFs))
 - **Visual Assets:** Concept automotive imagery generated using Figma AI for demonstration purposes.
 - **Note:** This project is a fictional brand showcase created for portfolio and UI/UX engineering practice.
 
