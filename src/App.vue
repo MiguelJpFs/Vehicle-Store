@@ -1,5 +1,24 @@
 <template>
-  <CollectionView v-if="currentPage === 'collection'" @back-home="currentPage = 'home'" />
+  <CollectionView
+    v-if="currentPage === 'collection'"
+    :lang="currentLang"
+    @navigate="handleNavigate"
+    @toggle-lang="toggleLang"
+  />
+
+  <WorkshopView
+    v-else-if="currentPage === 'workshop'"
+    :lang="currentLang"
+    @navigate="handleNavigate"
+    @toggle-lang="toggleLang"
+  />
+
+  <AboutView
+    v-else-if="currentPage === 'about'"
+    :lang="currentLang"
+    @navigate="handleNavigate"
+    @toggle-lang="toggleLang"
+  />
 
   <div v-else class="page-wrapper">
     <!-- Hero and navigation section -->
@@ -8,47 +27,17 @@
         <div class="hero-overlay"></div>
       </div>
 
-      <header class="navbar">
-        <div class="navbar-container">
-          <a href="#" class="brand-logo" @click.prevent="currentPage = 'home'">
-            <span class="brand-top">YOUR</span>
-            <span class="brand-bottom">BUSINESS</span>
-          </a>
-
-          <nav class="nav-links" :class="{ 'is-open': mobileMenuOpen }">
-            <a
-              v-for="link in navLinks"
-              :key="link.label"
-              :href="link.href"
-              class="nav-item"
-              @click="handleNavClick($event, link)"
-            >
-              {{ link.label }}
-            </a>
-          </nav>
-
-          <div class="nav-actions">
-            <button class="lang-btn" @click="toggleLang" aria-label="Change language">
-              {{ currentLang }}
-            </button>
-            <a
-              href="#collection"
-              class="btn-primary btn-nav"
-              @click.prevent="goToCollection"
-            >
-              View collection
-            </a>
-            <button
-              class="menu-toggle"
-              @click="mobileMenuOpen = !mobileMenuOpen"
-              aria-label="Toggle menu"
-            >
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <Navbar
+        active-page="home"
+        :active-anchor="activeAnchor"
+        :lang="currentLang"
+        variant="hero"
+        cta-label="View collection"
+        cta-href="#collection"
+        cta-target="collection"
+        @navigate="handleNavigate"
+        @toggle-lang="toggleLang"
+      />
 
       <main class="hero-content">
         <div class="hero-container">
@@ -361,6 +350,17 @@
                 </div>
               </div>
             </div>
+
+            <div class="collections-bottom-bar">
+              <button
+                type="button"
+                class="btn-see-more"
+                @click="goToWorkshop"
+              >
+                <span>Explore the workshop</span>
+                <span>↗</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -541,7 +541,11 @@
             <p class="faq-intro">
               Every purchase starts with a conversation. Here are some answers to help you take the first step.
             </p>
-            <a href="#visits" class="link-arrow">
+            <a
+              href="#workshop"
+              class="link-arrow"
+              @click.prevent="goToWorkshop"
+            >
               <span>Talk to a specialist</span>
               <span>↗</span>
             </a>
@@ -594,7 +598,11 @@
             <span>View collection</span>
             <span>↗</span>
           </a>
-          <a href="#visits" class="cta-secondary-link">
+          <a
+            href="#workshop"
+            class="cta-secondary-link"
+            @click.prevent="goToWorkshop"
+          >
             <span>Or talk to a specialist</span>
             <span>↗</span>
           </a>
@@ -602,92 +610,8 @@
       </div>
     </section>
 
-    <!-- Site footer -->
-    <footer class="site-footer">
-      <div class="section-container">
-        <div class="footer-top-grid">
-          <div class="footer-brand-col">
-            <a href="#" class="brand-logo" @click.prevent="currentPage = 'home'">
-              <span class="brand-top">YOUR</span>
-              <span class="brand-bottom">BUSINESS</span>
-            </a>
-            <p class="footer-tagline">
-              Cars selected for those who live behind the wheel.
-            </p>
-            <p class="footer-coords">
-              PERÚ · MARCA · 48°51'N 2°21'E
-            </p>
-          </div>
-
-          <div class="footer-explore-col">
-            <h3 class="footer-col-title">EXPLORE</h3>
-            <ul class="footer-links-list">
-              <li v-for="link in footerExploreLinks" :key="link.label">
-                <a
-                  :href="link.href"
-                  class="footer-link"
-                  @click="handleFooterLinkClick($event, link)"
-                >
-                  {{ link.label }}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-company-col">
-            <h3 class="footer-col-title">GARAGE</h3>
-            <ul class="footer-links-list">
-              <li v-for="link in footerCompanyLinks" :key="link.label">
-                <a
-                  :href="link.href"
-                  class="footer-link"
-                  @click="handleFooterLinkClick($event, link)"
-                >
-                  {{ link.label }}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-contact-col">
-            <h3 class="footer-col-title">FOLLOW THE WHEEL</h3>
-            <a href="mailto:hola@yourbusiness.com" class="footer-email">
-              hola@yourbusiness.com
-            </a>
-
-            <div class="footer-socials">
-              <a href="#" class="social-icon-link" aria-label="Instagram">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a href="#" class="social-icon-link" aria-label="Journal feed">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <path d="M8 9h8M8 13h8M8 17h5" stroke-linecap="round" />
-                </svg>
-              </a>
-            </div>
-
-            <p class="footer-note">
-              We drive with respect. We support those who bring the wheel to life.
-            </p>
-          </div>
-        </div>
-
-        <div class="footer-bottom-bar">
-          <span class="footer-copyright-text">© 2026 MiguelJFP. All rights reserved.</span>
-
-          <div class="footer-legal-links">
-            <a href="#" class="footer-legal-link">Privacy</a>
-            <a href="#" class="footer-legal-link">Terms and conditions</a>
-            <a href="#" class="footer-legal-link">Made by Miguelangel Flores (MiguelJFP) ↗</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <!-- Shared site footer -->
+    <Footer @navigate="handleNavigate" />
 
     <!-- Optional film modal -->
     <div
@@ -706,8 +630,12 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
+import Navbar from './components/navbar.vue'
+import Footer from './components/footer.vue'
 import CollectionView from './js/collection.vue'
+import WorkshopView from './js/workshop.vue'
+import AboutView from './js/about.vue'
 import './css/base.css'
 import './css/hero.css'
 import './css/sections.css'
@@ -717,9 +645,9 @@ const assetPath = (path) => encodeURI(path)
 
 // Reactive UI state
 const currentPage = ref('home')
+const activeAnchor = ref('')
 const currentLang = ref('EN')
 const isVideoModalOpen = ref(false)
-const mobileMenuOpen = ref(false)
 const selectedSlot = ref(null)
 const currentTestimonialIndex = ref(0)
 const openFaqIndex = ref(0)
@@ -727,14 +655,6 @@ const openFaqIndex = ref(0)
 // Informative section image paths
 const roadBannerImage = assetPath('/img/catalog/catalog - 5.png')
 const workshopImage = assetPath('/img/catalog/catalog - 4.png')
-
-// Primary navigation items
-const navLinks = [
-  { label: 'Collection', href: '#collection', isCollection: true },
-  { label: 'The workshop', href: '#workshop', isCollection: false },
-  { label: 'About us', href: '#about', isCollection: false },
-  { label: 'Journal', href: '#journal', isCollection: false }
-]
 
 // Key value propositions displayed below the primary CTAs
 const highlights = [
@@ -903,40 +823,57 @@ const faqs = [
   }
 ]
 
-// Footer navigation groups
-const footerExploreLinks = [
-  { label: 'Collection', href: '#collection', isCollection: true },
-  { label: 'Deliveries 2026 / 2027', href: '#collection', isCollection: true },
-  { label: 'Private selections', href: '#collection', isCollection: true },
-  { label: 'Field journal', href: '#journal', isCollection: false }
-]
-
-const footerCompanyLinks = [
-  { label: 'Our story', href: '#about', isCollection: false },
-  { label: 'The cars', href: '#collection', isCollection: true },
-  { label: 'FAQs', href: '#faq', isCollection: false },
-  { label: 'Buying with purpose', href: '#workshop', isCollection: false }
-]
-
+// Switch to the collection view
 const goToCollection = () => {
-  mobileMenuOpen.value = false
   currentPage.value = 'collection'
+  activeAnchor.value = ''
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-const handleNavClick = (event, link) => {
-  mobileMenuOpen.value = false
-  if (link.isCollection) {
-    event.preventDefault()
-    goToCollection()
-  }
+// Switch to the workshop view
+const goToWorkshop = () => {
+  currentPage.value = 'workshop'
+  activeAnchor.value = ''
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-const handleFooterLinkClick = (event, link) => {
-  if (link.isCollection) {
-    event.preventDefault()
-    goToCollection()
+// Switch to the about view
+const goToAbout = () => {
+  currentPage.value = 'about'
+  activeAnchor.value = ''
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// Return to home view and optionally scroll to an anchor
+const handleBackHome = async (anchor) => {
+  currentPage.value = 'home'
+  activeAnchor.value = anchor || ''
+  await nextTick()
+  if (typeof anchor === 'string' && anchor.startsWith('#')) {
+    const el = document.querySelector(anchor)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
   }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// Handle navigation events emitted by Navbar and Footer
+const handleNavigate = ({ page = 'home', anchor = null } = {}) => {
+  if (page === 'collection') {
+    goToCollection()
+    return
+  }
+  if (page === 'workshop') {
+    goToWorkshop()
+    return
+  }
+  if (page === 'about') {
+    goToAbout()
+    return
+  }
+  handleBackHome(anchor)
 }
 
 // Toggle language code between EN and ES
@@ -965,7 +902,7 @@ const toggleFaq = (index) => {
   openFaqIndex.value = openFaqIndex.value === index ? -1 : index
 }
 
-// Hide broken image element if file extension differs (e.g. .jpg vs .png)
+// Hide broken image element if file extension differs
 const handleImageError = (event) => {
   event.target.style.display = 'none'
 }

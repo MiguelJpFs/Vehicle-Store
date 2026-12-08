@@ -1,51 +1,17 @@
 <template>
   <div class="page-wrapper">
-    <!-- Top navigation bar -->
-    <header class="navbar collection-navbar">
-      <div class="navbar-container">
-        <a href="#" class="brand-logo" @click.prevent="$emit('back-home')">
-          <span class="brand-top">YOUR</span>
-          <span class="brand-bottom">BUSINESS</span>
-        </a>
-
-        <nav class="nav-links" :class="{ 'is-open': mobileMenuOpen }">
-          <a
-            href="#"
-            class="nav-item"
-            @click.prevent="goHome"
-          >
-            Inicio
-          </a>
-          <a
-            v-for="link in navLinks"
-            :key="link.label"
-            :href="link.href"
-            class="nav-item"
-            :class="{ 'is-active': link.active }"
-            @click="handleNavClick($event, link)"
-          >
-            {{ link.label }}
-          </a>
-        </nav>
-
-        <div class="nav-actions">
-          <button class="lang-btn" @click="toggleLang" aria-label="Change language">
-            {{ currentLang }}
-          </button>
-          <a href="#catalog-grid" class="btn-primary btn-nav">
-            Book a drive
-          </a>
-          <button
-            class="menu-toggle"
-            @click="mobileMenuOpen = !mobileMenuOpen"
-            aria-label="Toggle menu"
-          >
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </div>
-    </header>
+    <!-- Shared navigation bar -->
+    <Navbar
+      active-page="collection"
+      :lang="lang"
+      variant="sticky"
+      cta-label="Book a drive"
+      cta-href="#catalog-grid"
+      cta-target=""
+      @navigate="$emit('navigate', $event)"
+      @toggle-lang="$emit('toggle-lang')"
+      @cta-click="scrollToCatalog"
+    />
 
     <!-- Collection Page Header / Hero -->
     <section class="collection-hero">
@@ -307,86 +273,8 @@
       </div>
     </section>
 
-    <!-- Site footer -->
-    <footer class="site-footer">
-      <div class="section-container">
-        <div class="footer-top-grid">
-          <div class="footer-brand-col">
-            <a href="#" class="brand-logo" @click.prevent="goHome">
-              <span class="brand-top">YOUR</span>
-              <span class="brand-bottom">BUSINESS</span>
-            </a>
-            <p class="footer-tagline">
-              Cars selected for those who live behind the wheel.
-            </p>
-            <p class="footer-coords">
-              PERÚ · MARCA · 48°51'N 2°21'E
-            </p>
-          </div>
-
-          <div class="footer-explore-col">
-            <h3 class="footer-col-title">EXPLORE</h3>
-            <ul class="footer-links-list">
-              <li v-for="link in footerExploreLinks" :key="link.label">
-                <a :href="link.href" class="footer-link">{{ link.label }}</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-company-col">
-            <h3 class="footer-col-title">GARAGE</h3>
-            <ul class="footer-links-list">
-              <li v-for="link in footerCompanyLinks" :key="link.label">
-                <a
-                  :href="link.href"
-                  class="footer-link"
-                  @click="handleBackHomeLink($event, link)"
-                >
-                  {{ link.label }}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-contact-col">
-            <h3 class="footer-col-title">FOLLOW THE WHEEL</h3>
-            <a href="mailto:hola@yourbusiness.com" class="footer-email">
-              hola@yourbusiness.com
-            </a>
-
-            <div class="footer-socials">
-              <a href="#" class="social-icon-link" aria-label="Instagram">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a href="#" class="social-icon-link" aria-label="Journal feed">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <path d="M8 9h8M8 13h8M8 17h5" stroke-linecap="round" />
-                </svg>
-              </a>
-            </div>
-
-            <p class="footer-note">
-              We drive with respect. We support those who bring the wheel to life.
-            </p>
-          </div>
-        </div>
-
-        <div class="footer-bottom-bar">
-          <span class="footer-copyright-text">© 2026 MiguelJFP. All rights reserved.</span>
-
-          <div class="footer-legal-links">
-            <a href="#" class="footer-legal-link">Privacy</a>
-            <a href="#" class="footer-legal-link">Terms and conditions</a>
-            <a href="#" class="footer-legal-link">Made by Miguelangel Flores (MiguelJFP) ↗</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <!-- Shared site footer -->
+    <Footer @navigate="$emit('navigate', $event)" />
 
     <!-- Technical Sheet & Test Drive Booking Modal -->
     <div
@@ -471,30 +359,33 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import Navbar from '../components/navbar.vue'
+import Footer from '../components/footer.vue'
 import '../css/base.css'
 import '../css/hero.css'
 import '../css/sections.css'
 import '../css/pages/collection.css'
 
-const emit = defineEmits(['back-home'])
+defineProps({
+  lang: {
+    type: String,
+    default: 'EN'
+  }
+})
 
+defineEmits(['navigate', 'toggle-lang'])
+
+// Encode image paths with spaces inside public/img
 const assetPath = (path) => encodeURI(path)
 
-const currentLang = ref('EN')
-const mobileMenuOpen = ref(false)
+// Filter, sorting, and modal state
 const activeCategory = ref('all')
 const onlyAvailable = ref(false)
 const sortBy = ref('featured')
 const selectedVehicle = ref(null)
 const bookingConfirmed = ref(false)
 
-const navLinks = [
-  { label: 'Collection', href: '#catalog-grid', active: true },
-  { label: 'The workshop', href: '#workshop', active: false, backHome: true },
-  { label: 'About us', href: '#about', active: false, backHome: true },
-  { label: 'Journal', href: '#journal', active: false, backHome: true }
-]
-
+// Available series filter tabs
 const categories = [
   { id: 'all', label: 'All cars' },
   { id: 'classic', label: 'The classic' },
@@ -502,6 +393,7 @@ const categories = [
   { id: 'performance', label: 'Performance' }
 ]
 
+// Curated inventory items
 const vehicles = [
   {
     code: 'YB / 01',
@@ -619,20 +511,7 @@ const vehicles = [
   }
 ]
 
-const footerExploreLinks = [
-  { label: 'Collection', href: '#catalog-grid' },
-  { label: 'Deliveries 2026 / 2027', href: '#catalog-grid' },
-  { label: 'Private selections', href: '#private-request' },
-  { label: 'Field journal', href: '#catalog-grid' }
-]
-
-const footerCompanyLinks = [
-  { label: 'Our story', href: '#about', backHome: true },
-  { label: 'The cars', href: '#catalog-grid', backHome: false },
-  { label: 'FAQs', href: '#faq', backHome: true },
-  { label: 'Buying with purpose', href: '#workshop', backHome: true }
-]
-
+// Apply series, availability, and sorting rules
 const filteredVehicles = computed(() => {
   let list = [...vehicles]
 
@@ -655,51 +534,39 @@ const filteredVehicles = computed(() => {
   return list
 })
 
+// Return total count per series tab
 const getCategoryCount = (categoryId) => {
   if (categoryId === 'all') return vehicles.length
   return vehicles.filter((v) => v.series === categoryId).length
 }
 
+// Format Euro pricing consistently
 const formatPrice = (value) => {
   return '€ ' + value.toLocaleString('en-US')
 }
 
-const goHome = () => {
-  mobileMenuOpen.value = false
-  emit('back-home')
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-const handleNavClick = (event, link) => {
-  mobileMenuOpen.value = false
-  if (link.backHome) {
-    event.preventDefault()
-    emit('back-home')
+// Smoothly scroll to catalog grid
+const scrollToCatalog = () => {
+  const el = document.querySelector('#catalog-grid')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' })
   }
 }
 
-const handleBackHomeLink = (event, link) => {
-  if (link.backHome) {
-    event.preventDefault()
-    emit('back-home')
-  }
-}
-
-const toggleLang = () => {
-  currentLang.value = currentLang.value === 'EN' ? 'ES' : 'EN'
-}
-
+// Reset active catalog filters
 const resetFilters = () => {
   activeCategory.value = 'all'
   onlyAvailable.value = false
   sortBy.value = 'featured'
 }
 
+// Open technical sheet modal for a vehicle
 const openVehicleModal = (car) => {
   bookingConfirmed.value = false
   selectedVehicle.value = car
 }
 
+// Open bespoke commission sheet modal
 const openBespokeModal = () => {
   openVehicleModal({
     code: 'YB / BESPOKE',
@@ -718,6 +585,7 @@ const openBespokeModal = () => {
   })
 }
 
+// Hide broken image element if file extension differs
 const handleImageError = (event) => {
   event.target.style.display = 'none'
 }

@@ -1,0 +1,344 @@
+/* =========================================================
+   ABOUT PAGE STYLES (about.vue)
+   ========================================================= */
+
+/* About Hero */
+.about-hero {
+  position: relative;
+  min-height: 68vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 9rem 0 4.5rem;
+  border-bottom: 1px solid #1f1f1d;
+  overflow: hidden;
+}
+
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/img/about/about - 1.png') center 35% / cover no-repeat;
+  z-index: 0;
+}
+
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.94) 0%,
+    rgba(10, 10, 10, 0.78) 55%,
+    rgba(10, 10, 10, 0.88) 100%
+  );
+}
+
+.about-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: end;
+}
+
+.about-hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #f4f1ea;
+}
+
+.about-hero-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(244, 241, 234, 0.74);
+  max-width: 470px;
+  margin-bottom: 2rem;
+}
+
+.about-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Section 01: Manifesto & Core Values */
+.about-manifesto-section {
+  background-color: #151514;
+  padding: 6.5rem 0;
+  border-bottom: 1px solid #222220;
+}
+
+.about-split-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4.5rem;
+  align-items: stretch;
+}
+
+.about-media-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.about-photo-frame,
+.about-photo-frame--natural {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+  background-color: #111110;
+  border: 1px solid #262624;
+  overflow: hidden;
+}
+
+.about-photo-img,
+.about-photo-img--natural {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.about-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6862;
+  flex-shrink: 0;
+}
+
+.about-lead-text {
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: #f4f1ea;
+  margin: 1.25rem 0 1rem;
+}
+
+.about-body-text {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: #9e9b94;
+  margin-bottom: 2.25rem;
+}
+
+.about-values-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #242422;
+}
+
+.about-value-row {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #242422;
+}
+
+.value-code {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e59858;
+  padding-top: 0.1rem;
+}
+
+.value-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f4f1ea;
+  margin-bottom: 0.3rem;
+}
+
+.value-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #8f8c85;
+}
+
+/* Section 02: Milestones Timeline */
+.about-timeline-section {
+  background-color: #0e0e0e;
+  padding: 6.5rem 0;
+  border-bottom: 1px solid #1f1f1d;
+}
+
+.about-timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.about-timeline-copy {
+  max-width: 390px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #9e9b94;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.timeline-card {
+  background-color: #141413;
+  border: 1px solid #232321;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-card:hover {
+  border-color: rgba(229, 152, 88, 0.5);
+  transform: translateY(-3px);
+}
+
+.timeline-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #222220;
+}
+
+.timeline-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #e59858;
+}
+
+.timeline-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7d7a73;
+}
+
+.timeline-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #f4f1ea;
+}
+
+.timeline-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #94918a;
+}
+
+/* Section 03: Bottom Conversion Strip */
+.about-cta-section {
+  background-color: #151514;
+  padding: 5rem 0;
+  border-bottom: 1px solid #1f1f1d;
+}
+
+.about-cta-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.about-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.btn-secondary-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.55rem;
+  border: 1px solid #353532;
+  background: transparent;
+  color: #f4f1ea;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary-outline:hover {
+  border-color: #e59858;
+  color: #e59858;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .about-hero-grid,
+  .about-split-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-photo-frame,
+  .about-photo-frame--natural {
+    aspect-ratio: 4 / 5;
+    min-height: 440px;
+  }
+
+  .timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-timeline-header,
+  .about-cta-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    padding: 7.5rem 0 3.5rem;
+  }
+
+  .about-photo-frame,
+  .about-photo-frame--natural {
+    aspect-ratio: 4 / 5;
+    min-height: 360px;
+  }
+
+  .about-hero-stats,
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
